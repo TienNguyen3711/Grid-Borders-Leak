@@ -1,0 +1,45 @@
+# SQ3: released DP trajectory mechanisms, cloned into external/ (git-ignored) at these commits on 2026-12-15.
+# Re-create: git clone <url> external/<name> && git -C external/<name> checkout <commit>
+ldptrace:
+  paper: "Du et al., LDPTrace: Locally Differentially Private Trajectory Synthesis, PVLDB 16 (2023)"
+  url: https://github.com/zealscott/LDPTrace
+  commit: 530ea63be30d42fe4b204d57bee12f1481f06a4b   # last commit 2026-12-06
+  license: Apache-2.0
+  language: Python (numpy)
+  wrapper: mechanisms/dp/ldptrace.py   # functions of main.py taken verbatim via ast
+  defaults: {grid_num: 6, max_len_quantile: 0.9, budget: "eps/10 length, 9 eps/10 split over max_len+1 reports"}
+  data_dependent:   # values the released code takes from the raw input without spending budget (read 2026-12-19)
+    border: "dataset.py dataset_stats -> main.py l.323-325: min / max over all raw points, i.e. the server sees the raw data"
+    output_count: "as many trajectories as the input (audit/count_leak.py)"
+    grid_num: "NOT data-dependent as released: command-line default 6; utils.grid_num (the paper's formula) is never called by main.py"
+  history: "2d30e41 (2023-11-13, after the PVLDB paper) changed the per-report budget from eps/max_len to eps/(max_len+1); 530ea63 only fixes a README link. The audited code has the corrected accounting"
+privtrace:
+  paper: "Wang et al., PrivTrace: Differentially Private Trajectory Synthesis by Adaptive Markov Models, USENIX Security 2023"
+  url: https://github.com/DpTrace/PrivTrace
+  commit: b06cef7d8df0305b10f309e8b75660949946f22a   # last commit 2022-12-09
+  license: none stated in the repository (code used for the audit only; not redistributed)
+  language: Python (numpy, cvxpy, networkx, torch; matplotlib and pandas imported only)
+  wrapper: mechanisms/dp/privtrace.py   # main.py steps in process; shim np.int = int
+  defaults: {epsilon_partition: [0.2, 0.4, 0.4], subdividing_inner_parameter: 200}
+  data_dependent:
+    border: "tools/general_tools.py border_of_trajectory_list"
+    level1_grid: "discretization/divide.py level1_divide_parameter: K = floor(sqrt(points / 600)), at most 60, from the exact point count in every run, public border included; K = 13 on all inputs the audits compared"
+    output_count: "as many trajectories as the input"
+adatrace:
+  paper: "Gursoy et al., Utility-Aware Synthesis of Differentially Private and Attack-Resilient Location Traces, CCS 2018"
+  url: https://github.com/git-disl/AdaTrace
+  commit: 55fc77b7255b8871c4ac6f95f6c12a141a07bdfc   # last commit 2019-01-20
+  license: GPL-3.0
+  language: Java; built from src/ with OpenJDK 17.0.20 (Homebrew), shipped .class files not used
+  dependencies:
+    commons-math3-3.4.1.jar: {sha1: 3ac44a8664228384bc68437264cf7c4cf112f579, check: "equals Maven Central .sha1"}
+    kd.jar: {sha1: ec82982bd571d1fda13a2821cadabaf3f7aef9c4, use: "only its bundled .java sources, compiled here"}
+  wrapper: mechanisms/dp/adatrace.py + mechanisms/dp/java/AdaTraceDriver.java
+  defaults: {cellCount: 6, budget_weights: [0.05, 0.35, 0.50, 0.10], attacksON: false}
+  data_dependent:
+    border: "Main.getDataBoundaries -> new Grid(...)"
+    output_count: "as many trajectories as the input"
+  note: "generators seeded from the clock: runs independent, not reproducible from a seed"
+dpt:
+  paper: "He et al., DPT, PVLDB 8 (2015)"
+  code: "no public implementation found (2026-12-15); replaced by PrivTrace, as Section 3.7 allows"
