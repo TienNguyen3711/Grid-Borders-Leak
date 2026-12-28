@@ -1,0 +1,56 @@
+{
+ "created": "2026-12-18T15:59:12",
+ "smoke": false,
+ "n": 1000,
+ "D": {
+  "persons": [
+   "g004",
+   "g012",
+   "g018",
+   "g037",
+   "g042",
+   "g044",
+   "g053",
+   "g064",
+   "g065",
+   "g073",
+   "g114",
+   "g120",
+   "g122",
+   "g154",
+   "g155",
+   "g170",
+   "g175",
+   "g176",
+   "g177",
+   "g178"
+  ],
+  "trajectories": 1506,
+  "points": 116279
+ },
+ "public_grid": [
+  -85.30499060847269,
+  -55.59754011676645,
+  102.36598873016626,
+  133.4340962802398,
+  6
+ ],
+ "canary_side": "west",
+ "canary_points": 39,
+ "outlier": {
+  "index": 964,
+  "person": "g037",
+  "points": 302,
+  "bbox_area_after_removal": 0.7986255721315713
+ },
+ "interior": {
+  "index": 420,
+  "person": "g004",
+  "points": 1124
+ },
+ "n_out": 1506,
+ "settings": 36,
+ "bonferroni_level_per_rate": 0.9993055555555556,
+ "ceiling": 5.600587531298924,
+ "ceiling_bonferroni": 4.920030736297999
+}

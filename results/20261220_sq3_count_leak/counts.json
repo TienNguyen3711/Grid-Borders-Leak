@@ -1,0 +1,51 @@
+{
+ "eps": 1.0,
+ "runs": 20,
+ "|D|": 1506,
+ "counts": {
+  "D": {
+   "LDPTrace": [
+    1506
+   ],
+   "AdaTrace": [
+    1506
+   ],
+   "PrivTrace": [
+    1506
+   ]
+  },
+  "D + canary": {
+   "LDPTrace": [
+    1507
+   ],
+   "AdaTrace": [
+    1507
+   ],
+   "PrivTrace": [
+    1507
+   ]
+  }
+ },
+ "privtrace_K": {
+  "D": {
+   "points": 116279,
+   "K": 13
+  },
+  "D + canary (audit 1)": {
+   "points": 116318,
+   "K": 13
+  },
+  "D - person (audit 1)": {
+   "points": 114145,
+   "K": 13
+  },
+  "D + margin canary (audit 2, N1)": {
+   "points": 116318,
+   "K": 13
+  },
+  "D - outlier (audit 2, N2)": {
+   "points": 115977,
+   "K": 13
+  }
+ }
+}
