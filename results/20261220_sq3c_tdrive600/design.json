@@ -1,0 +1,16 @@
+{
+ "arm": "tdrive600",
+ "n": 1000,
+ "n_threshold": 1000,
+ "settings": 6,
+ "n_out": 600,
+ "units": 600,
+ "points": 101576,
+ "outlier": {
+  "index": 281,
+  "points": 102,
+  "bbox_area_after_removal": 0.9614950884484164
+ },
+ "ceiling": 5.600587531298924,
+ "ceiling_bonferroni": 5.02054290847574
+}

@@ -1,0 +1,16 @@
+{
+ "arm": "rep",
+ "n": 1000,
+ "n_threshold": 1000,
+ "settings": 18,
+ "n_out": 733,
+ "units": 19,
+ "points": 52083,
+ "outlier": {
+  "index": 131,
+  "points": 298,
+  "bbox_area_after_removal": 0.8754122568081933
+ },
+ "ceiling": 5.600587531298924,
+ "ceiling_bonferroni": 5.02054290847574
+}

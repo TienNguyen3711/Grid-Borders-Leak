@@ -1,0 +1,16 @@
+{
+ "arm": "attacks",
+ "n": 1000,
+ "n_threshold": 1000,
+ "settings": 3,
+ "n_out": 1506,
+ "units": 20,
+ "points": 116279,
+ "outlier": {
+  "index": 964,
+  "points": 302,
+  "bbox_area_after_removal": 0.7986255721315713
+ },
+ "ceiling": 5.600587531298924,
+ "ceiling_bonferroni": 5.339353948347699
+}
