@@ -93,9 +93,11 @@ def night_clusters(stays: list[Stay], radius_m: float = 250) -> list[dict]:
     return sorted(clusters, key=lambda c: -c["w"])
 
 
-# Quality thresholds, fixed before looking at their distribution over the 144 persons (2026-11-24).
-MIN_NIGHTS = 3            # distinct nights at the home cluster
-MIN_NIGHT_SHARE = 0.5     # home cluster's share of all night hours spent at any stay
+# Quality thresholds. First set (nights >= 3, share >= 0.5) fixed 2026-11-24 before looking at their distribution over
+# the 144 persons: 58 pass. Raised 2026-12-05 at the author's request, after seeing that distribution but before any
+# SQ2 run with the chosen models (PLAN.md section 3): 39 pass.
+MIN_NIGHTS = 5            # distinct nights at the home cluster
+MIN_NIGHT_SHARE = 0.6     # home cluster's share of all night hours spent at any stay
 MAX_DIST_MEDIAN_KM = 30   # home to the coordinate-wise median of the person's points
 
 
