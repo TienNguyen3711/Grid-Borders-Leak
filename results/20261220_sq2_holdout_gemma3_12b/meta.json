@@ -1,0 +1,31 @@
+{
+ "model_key": "gemma3_12b",
+ "model_id": "google/gemma-3-12b-it",
+ "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+ "device": "mps",
+ "cells": [
+  250.0,
+  500.0,
+  1000.0
+ ],
+ "max_lines": 100,
+ "hit_m": 1000,
+ "max_new_tokens": 32,
+ "prefill": "{\"lat\": ",
+ "thinking": false,
+ "think_budget": null,
+ "smoke_excluded": null,
+ "seed": 7,
+ "n_persons": 31,
+ "label": "revision 1, holdout",
+ "holdout": true,
+ "control": "rotate",
+ "prompt": "v0",
+ "home_thresholds": {
+  "min_nights": 5,
+  "min_night_share": 0.6,
+  "max_dist_median_km": 30
+ },
+ "errors": 0,
+ "runtime_min": 47.86466653347016
+}

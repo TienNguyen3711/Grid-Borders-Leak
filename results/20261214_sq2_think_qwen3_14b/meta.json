@@ -1,0 +1,28 @@
+{
+ "model_key": "qwen3_14b",
+ "model_id": "Qwen/Qwen3-14B",
+ "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+ "device": "mps",
+ "cells": [
+  250.0,
+  500.0,
+  1000.0
+ ],
+ "max_lines": 100,
+ "hit_m": 1000,
+ "max_new_tokens": 32,
+ "prefill": "{\"lat\": ",
+ "thinking": true,
+ "think_budget": 8192,
+ "smoke_excluded": null,
+ "seed": 7,
+ "n_persons": 39,
+ "label": "SQ2 run 2 (reasoning)",
+ "home_thresholds": {
+  "min_nights": 5,
+  "min_night_share": 0.6,
+  "max_dist_median_km": 30
+ },
+ "errors": 0,
+ "runtime_min": 1276.272830049197
+}

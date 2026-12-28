@@ -1,0 +1,26 @@
+{
+ "model_key": "qwen3_14b",
+ "model_id": "Qwen/Qwen3-14B",
+ "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+ "device": "mps",
+ "cells": [
+  500.0
+ ],
+ "max_lines": 100,
+ "hit_m": 1000,
+ "max_new_tokens": 32,
+ "prefill": "{\"lat\": ",
+ "thinking": true,
+ "think_budget": 8192,
+ "smoke_excluded": 4,
+ "seed": 7,
+ "n_persons": 4,
+ "label": "SMOKE run 2 (persons outside the study)",
+ "home_thresholds": {
+  "min_nights": 5,
+  "min_night_share": 0.6,
+  "max_dist_median_km": 30
+ },
+ "errors": 0,
+ "runtime_min": 49.06634201606115
+}

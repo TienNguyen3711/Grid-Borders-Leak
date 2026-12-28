@@ -1,0 +1,14 @@
+{
+ "model_key": "olmo2_13b",
+ "model_id": "allenai/OLMo-2-1124-13B",
+ "revision": "3fefddc1bf18a30e1d9b91000271630718f2aa8b",
+ "device": "mps",
+ "seed": 0,
+ "control": "translate k*0.0001 deg, k in 1,9",
+ "codec_seeds": 2,
+ "n_per_source": 100,
+ "n_lines": 20,
+ "label": "PILOT (exploratory)",
+ "header_probe": null,
+ "runtime_min": 61.530155436197916
+}

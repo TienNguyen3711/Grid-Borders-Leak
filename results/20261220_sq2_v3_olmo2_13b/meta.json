@@ -1,0 +1,31 @@
+{
+ "model_key": "olmo2_13b",
+ "model_id": "allenai/OLMo-2-1124-13B-Instruct",
+ "revision": "3a5c85baefbb1896a54d56fe2e76c0395627ddf4",
+ "device": "mps",
+ "cells": [
+  250.0,
+  500.0,
+  1000.0
+ ],
+ "max_lines": 100,
+ "hit_m": 1000,
+ "max_new_tokens": 32,
+ "prefill": "{\"lat\": ",
+ "thinking": false,
+ "think_budget": null,
+ "smoke_excluded": null,
+ "seed": 7,
+ "n_persons": 39,
+ "label": "revision 1, v3",
+ "holdout": false,
+ "control": "rotate",
+ "prompt": "v3",
+ "home_thresholds": {
+  "min_nights": 5,
+  "min_night_share": 0.6,
+  "max_dist_median_km": 30
+ },
+ "errors": 0,
+ "runtime_min": 42.54656840165456
+}

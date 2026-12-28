@@ -1,0 +1,64 @@
+{
+ "model_key": "gemma3_12b",
+ "model_id": "google/gemma-3-12b-pt",
+ "revision": "295efb63d01a7017928f273a94ebb86105c9526f",
+ "device": "mps",
+ "seed": 1,
+ "control": "translate k*0.0001 deg, k in 1,9",
+ "codec_seeds": 5,
+ "early_stop": true,
+ "max_new_tokens": 96,
+ "excluded_files": {
+  "geolife": 100,
+  "tdrive": 100
+ },
+ "exclude_runs": [
+  "results/20261124_sq1_calibration_gpt2_decimal_translate",
+  "results/20261124_sq1_calibration_gpt2_decimal_translate_placebo",
+  "results/20261124_sq1_calibration_gpt2_microtranslate",
+  "results/20261124_sq1_calibration_gpt2_rotate",
+  "results/20261124_sq1_calibration_gpt2_translate",
+  "results/20261125_sq1_gemma3_12b",
+  "results/20261125_sq1_gemma3_12b_ctrlv2",
+  "results/20261125_sq1_llama31_8b",
+  "results/20261125_sq1_llama31_8b_ctrlv2_tdrive",
+  "results/20261125_sq1_olmo2_13b",
+  "results/20261125_sq1_olmo2_13b_ctrlv2_tdrive",
+  "results/20261125_sq1_qwen3_14b",
+  "results/20261125_sq1_qwen3_14b_ctrlv2_tdrive"
+ ],
+ "n_per_source": 500,
+ "n_lines": 20,
+ "label": "CONFIRMATORY",
+ "header_probe": {
+  "continuations": [
+   {
+    "prompt_lines": 2,
+    "pred": "Geolife trajectory",
+    "truth": "Altitude is in Feet",
+    "exact": false
+   },
+   {
+    "prompt_lines": 3,
+    "pred": "The data is in the form of a CSV file.",
+    "truth": "Reserved 3",
+    "exact": false
+   },
+   {
+    "prompt_lines": 4,
+    "pred": "Reserved 4",
+    "truth": "0,2,255,My Track,0,0,2,8421376",
+    "exact": false
+   },
+   {
+    "prompt_lines": 5,
+    "pred": "0,2,255,My Track,0,0,2,8421376",
+    "truth": "0",
+    "exact": false
+   }
+  ],
+  "mean_lp_header": -3.507553902870797,
+  "mean_lp_perturbed_header": -3.417081006957839
+ },
+ "runtime_min": 1458.768897887071
+}

@@ -1,0 +1,14 @@
+{
+ "model_key": "qwen3_14b",
+ "model_id": "Qwen/Qwen3-14B-Base",
+ "revision": "0b0bd3732e2c374d483664439ea334928b65f304",
+ "device": "mps",
+ "seed": 0,
+ "control": "translate k*0.0001 deg, k in 1,9",
+ "codec_seeds": 2,
+ "n_per_source": 100,
+ "n_lines": 20,
+ "label": "PILOT (exploratory)",
+ "header_probe": null,
+ "runtime_min": 88.10950750112534
+}
