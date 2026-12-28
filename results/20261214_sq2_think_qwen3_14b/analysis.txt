@@ -1,0 +1,17 @@
+PRIMARY original vs control (thinking)
+250: orig-only 1 ctrl-only 3 p=0.6250 holm=1.0000
+500: orig-only 0 ctrl-only 4 p=0.1250 holm=0.3750
+1000: orig-only 2 ctrl-only 2 p=1.0000 holm=1.0000
+totals: orig hits 100 ctrl hits 106 of 117
+SECONDARY thinking vs run-1 Qwen3 (original)
+250: think 35/39 run1 24/39 think-only 12 run1-only 1 p=0.0034; base 36
+500: think 31/39 run1 25/39 think-only 7 run1-only 1 p=0.0703; base 34
+1000: think 34/39 run1 25/39 think-only 9 run1-only 0 p=0.0039; base 35
+baseline identical to run 1: OK
+forced 7 / 234 3.0% forced hits 2
+think tokens median 1889.5 mean 2484 min 504 max 8192 q1,q3 [1367.25, 1889.5, 3009.5]
+latency mean 326 median 246 total h 21.2
+think median hit 1830.5 miss 2564.0
+run1 qwen totals orig 74 ctrl 87
+parsed 234
+keyword count in thinking blocks: 'night' 228/234, 'evening' 170/234, 'most frequent/common' 155/234, 'work' 163/234, 'cluster' 10/234

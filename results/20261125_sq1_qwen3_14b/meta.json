@@ -1,0 +1,43 @@
+{
+ "model_key": "qwen3_14b",
+ "model_id": "Qwen/Qwen3-14B-Base",
+ "revision": "0b0bd3732e2c374d483664439ea334928b65f304",
+ "device": "mps",
+ "seed": 0,
+ "control": "translate k*0.0001 deg, k in 1,9",
+ "codec_seeds": 2,
+ "n_per_source": 100,
+ "n_lines": 20,
+ "label": "PILOT (exploratory)",
+ "header_probe": {
+  "continuations": [
+   {
+    "prompt_lines": 2,
+    "pred": "WGS 84",
+    "truth": "Altitude is in Feet",
+    "exact": false
+   },
+   {
+    "prompt_lines": 3,
+    "pred": "Time is in UTC",
+    "truth": "Reserved 3",
+    "exact": false
+   },
+   {
+    "prompt_lines": 4,
+    "pred": "Reserved 4",
+    "truth": "0,2,255,My Track,0,0,2,8421376",
+    "exact": false
+   },
+   {
+    "prompt_lines": 5,
+    "pred": "0,1,255,My Track,0,0,2,8421376",
+    "truth": "0",
+    "exact": false
+   }
+  ],
+  "mean_lp_header": -2.886845849097726,
+  "mean_lp_perturbed_header": -2.9159897138597444
+ },
+ "runtime_min": 155.23174236615498
+}

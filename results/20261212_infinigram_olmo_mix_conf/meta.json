@@ -1,0 +1,6 @@
+{
+ "index": "v4_olmo-mix-1124_llama",
+ "api": "https://api.infini-gram.io/",
+ "run": "results/20261207_sq1conf_olmo2_13b",
+ "n_records": 1000
+}

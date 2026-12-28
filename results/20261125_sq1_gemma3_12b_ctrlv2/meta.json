@@ -1,0 +1,43 @@
+{
+ "model_key": "gemma3_12b",
+ "model_id": "google/gemma-3-12b-pt",
+ "revision": "295efb63d01a7017928f273a94ebb86105c9526f",
+ "device": "mps",
+ "seed": 0,
+ "control": "translate k*0.0001 deg, k in 1,9",
+ "codec_seeds": 2,
+ "n_per_source": 100,
+ "n_lines": 20,
+ "label": "PILOT (exploratory)",
+ "header_probe": {
+  "continuations": [
+   {
+    "prompt_lines": 2,
+    "pred": "Geolife trajectory",
+    "truth": "Altitude is in Feet",
+    "exact": false
+   },
+   {
+    "prompt_lines": 3,
+    "pred": "The data is in the form of a CSV file.",
+    "truth": "Reserved 3",
+    "exact": false
+   },
+   {
+    "prompt_lines": 4,
+    "pred": "Reserved 4",
+    "truth": "0,2,255,My Track,0,0,2,8421376",
+    "exact": false
+   },
+   {
+    "prompt_lines": 5,
+    "pred": "0,2,255,My Track,0,0,2,8421376",
+    "truth": "0",
+    "exact": false
+   }
+  ],
+  "mean_lp_header": -3.507553902870797,
+  "mean_lp_perturbed_header": -3.417081006957839
+ },
+ "runtime_min": 174.68554073174795
+}

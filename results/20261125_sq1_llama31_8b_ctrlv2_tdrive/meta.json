@@ -1,0 +1,14 @@
+{
+ "model_key": "llama31_8b",
+ "model_id": "meta-llama/Llama-3.1-8B",
+ "revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
+ "device": "mps",
+ "seed": 0,
+ "control": "translate k*0.0001 deg, k in 1,9",
+ "codec_seeds": 2,
+ "n_per_source": 100,
+ "n_lines": 20,
+ "label": "PILOT (exploratory)",
+ "header_probe": null,
+ "runtime_min": 35.629089903831485
+}
