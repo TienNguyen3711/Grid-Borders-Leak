@@ -32,3 +32,26 @@ class Rotation:
             lat, lon = self.latlon(p.lat, p.lon)
             out.append(replace(p, lat=lat, lon=lon))
         return out
+
+
+class Shift:
+    """Whole-cell translation (PLAN.md 4b): moves everything by multiples of `unit_m` on the cloaking grid's own
+    projection, so cloaked centres stay centres of the same axis-aligned grid (cell sizes must divide unit_m)."""
+
+    def __init__(self, dx_m: float, dy_m: float, origin: tuple[float, float]):
+        proj = LocalProjection(*origin)
+        self.dlat, self.dlon = dy_m / proj.ky, dx_m / proj.kx
+        self.dx_m, self.dy_m = dx_m, dy_m
+
+    @classmethod
+    def draw(cls, rng, origin, unit_m: int = 1000, lo_m: float = 5000, hi_m: float = 10000) -> "Shift":
+        k = int(hi_m // unit_m)
+        grid = [(i * unit_m, j * unit_m) for i in range(-k, k + 1) for j in range(-k, k + 1)
+                if lo_m <= math.hypot(i * unit_m, j * unit_m) <= hi_m]
+        return cls(*rng.choice(grid), origin)
+
+    def latlon(self, lat: float, lon: float) -> tuple[float, float]:
+        return lat + self.dlat, lon + self.dlon
+
+    def points(self, points: list[Point]) -> list[Point]:
+        return [replace(p, lat=round(p.lat + self.dlat, 5), lon=round(p.lon + self.dlon, 5)) for p in points]
