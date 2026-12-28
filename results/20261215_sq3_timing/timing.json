@@ -1,0 +1,72 @@
+{
+ "dataset": {
+  "persons": 20,
+  "trajectories": 1506,
+  "points": 116279,
+  "thin_s": 60,
+  "eps": 1.0,
+  "runs": 5
+ },
+ "rows": [
+  {
+   "mechanism": "LDPTrace",
+   "mode": "released",
+   "sec_per_run_median": 0.24,
+   "sec_per_run_max": 0.29,
+   "output_trajectories": [
+    1506
+   ],
+   "hours_for_4000_runs_1_core": 0.27
+  },
+  {
+   "mechanism": "LDPTrace",
+   "mode": "public border",
+   "sec_per_run_median": 0.22,
+   "sec_per_run_max": 0.24,
+   "output_trajectories": [
+    1506
+   ],
+   "hours_for_4000_runs_1_core": 0.25
+  },
+  {
+   "mechanism": "PrivTrace",
+   "mode": "released",
+   "sec_per_run_median": 5.41,
+   "sec_per_run_max": 5.92,
+   "output_trajectories": [
+    1506
+   ],
+   "hours_for_4000_runs_1_core": 6.01
+  },
+  {
+   "mechanism": "PrivTrace",
+   "mode": "public border",
+   "sec_per_run_median": 5.82,
+   "sec_per_run_max": 6.1,
+   "output_trajectories": [
+    1506
+   ],
+   "hours_for_4000_runs_1_core": 6.47
+  },
+  {
+   "mechanism": "AdaTrace",
+   "mode": "released",
+   "sec_per_run_median": 0.13,
+   "sec_per_run_max": 0.13,
+   "output_trajectories": [
+    1506
+   ],
+   "hours_for_4000_runs_1_core": 0.14
+  },
+  {
+   "mechanism": "AdaTrace",
+   "mode": "public border",
+   "sec_per_run_median": 0.13,
+   "sec_per_run_max": 0.13,
+   "output_trajectories": [
+    1506
+   ],
+   "hours_for_4000_runs_1_core": 0.15
+  }
+ ]
+}
