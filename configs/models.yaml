@@ -9,8 +9,10 @@ models:
     family: OLMo 2 (AllenAI)
     base: allenai/OLMo-2-1124-13B
     instruct: allenai/OLMo-2-1124-13B-Instruct
-    revision: null
+    instruct_revision: 3a5c85baefbb1896a54d56fe2e76c0395627ddf4       # SQ2 attacker, pinned 2026-12-04
+    revision: 3fefddc1bf18a30e1d9b91000271630718f2aa8b            # base checkpoint, pinned 2026-11-24
     params_b: 13
+    weights_note: safetensors are float32 (54.9 GB on disk); loaded as bfloat16 (~27 GB)
     training_cutoff: null            # not found yet; check the olmo-mix-1124 dataset card / OLMo 2 report (arXiv 2501.00656)
     cutoff_source: null
     open_pretraining_data: true      # olmo-mix-1124 + dolmino-mix-1124; infini-gram hosts an OLMo-mix-1124 index
@@ -20,7 +22,8 @@ models:
     family: Llama 3.1 (Meta)
     base: meta-llama/Llama-3.1-8B
     instruct: meta-llama/Llama-3.1-8B-Instruct
-    revision: null
+    instruct_revision: 0e9e39f249a16976918f6564b8830bc894c89659       # SQ2 attacker, pinned 2026-12-04 (original/*.pth not downloaded)
+    revision: d04e592bb4f6aa9cfee91e2e20afa771667e1d4b            # base checkpoint, pinned 2026-11-24 (licence accepted); original/*.pth not downloaded
     params_b: 8
     training_cutoff: 2023-12
     cutoff_source: Meta model card as mirrored by NVIDIA NIM and Hugging Face (Meta's own card not yet opened)
@@ -31,7 +34,8 @@ models:
     family: Gemma 3 (Google)
     base: google/gemma-3-12b-pt
     instruct: google/gemma-3-12b-it
-    revision: null
+    instruct_revision: 96b6f1eccf38110c56df3a15bffe176da04bfd80       # SQ2 attacker, pinned 2026-12-04
+    revision: 295efb63d01a7017928f273a94ebb86105c9526f            # base checkpoint, pinned 2026-11-24 (licence accepted)
     params_b: 12
     training_cutoff: 2024-08
     cutoff_source: Google Gemma 3 model card (ai.google.dev/gemma/docs/core/model_card_3)
@@ -43,7 +47,8 @@ models:
     family: Qwen3 (Alibaba)
     base: Qwen/Qwen3-14B-Base
     instruct: Qwen/Qwen3-14B
-    revision: null
+    instruct_revision: 40c069824f4251a91eefaf281ebe4c544efd3e18       # SQ2 attacker, pinned 2026-12-04
+    revision: 0b0bd3732e2c374d483664439ea334928b65f304            # base checkpoint, pinned 2026-11-24
     params_b: 14.8
     training_cutoff: 2025-03         # unverified: OpenRouter listing only; the Qwen3 report (arXiv 2505.09388) gives no date
     cutoff_source: OpenRouter (third party)

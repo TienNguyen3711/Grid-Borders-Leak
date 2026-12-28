@@ -7,4 +7,14 @@ logs/
 
 # Outputs that hold dataset participants' (inferred) home coordinates are never published (proposal section 5.5).
 results/**/records.jsonl
+results/**/records_*.jsonl
 results/**/home_quality.json
+results/**/queries*.jsonl
+
+# Third-party DP mechanism code (SQ3), cloned at pinned commits; see configs/mechanisms.yaml.
+external/
+results/**/labels*.json
+
+# Per-token log-probabilities of the SQ1 rescoring pass (about 100 MB) and LoRA weights.
+results/**/tokens_*.npz
+results/**/*.safetensors

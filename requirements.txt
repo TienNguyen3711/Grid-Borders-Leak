@@ -1,9 +1,17 @@
-# Not installed yet. Pin exact versions when the environment is created.
-torch
-transformers>=4.51      # Qwen3 support
-accelerate
-numpy
-pandas
-scipy
-statsmodels
-pyyaml
+# Pinned 2026-11-24 (Python 3.11, macOS arm64 / MPS). Create with: python3.11 -m venv .venv && .venv/bin/pip install -r requirements.txt
+torch==2.15.0
+transformers==5.24.0
+accelerate==1.16.0
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.1.1
+statsmodels==0.15.0
+PyYAML==6.0.4
+huggingface_hub==2.4.0
+safetensors==0.8.0
+sentencepiece==0.2.3
+protobuf==7.36.2
+# SQ3 mechanisms (added 2026-12-15, installed with the pins above as constraints)
+cvxpy==1.9.4
+networkx==3.6.1
+matplotlib==3.11.2
