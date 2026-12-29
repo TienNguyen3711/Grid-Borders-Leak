@@ -9,7 +9,9 @@
   attacks D of audit 2, AdaTrace with its attack defences on (attacksON = true), released border, N = 1000
           (PLAN.md section 4d, registered 2026-12-28)
   attackspub  as attacks with the public border (PLAN.md section 4e, registered 2026-12-28)
-Neighbour N2 and the outside-bbox score of audit 2 throughout. Resumable; no coordinates are written.
+  strippub  D of audit 2, LDPTrace and AdaTrace, public border, score = share of points in the strip between
+            bbox(D_0) and bbox(D_1) (PLAN.md section 4f, registered 2026-12-29)
+Neighbour N2 throughout; the outside-bbox score of audit 2 except in strippub. Resumable; no coordinates are written.
 
 Usage: OMP_NUM_THREADS=1 .venv/bin/python -m audit.sq3c_run --arm rep [--n 1000] [--jobs 12] [--plan]
 """
@@ -27,7 +29,7 @@ import numpy as np
 
 from audit.bounds import bonferroni_level, ceiling, eps_lower_bound
 from audit.harness import audit
-from audit.pairs import OutsideBox, bbox, interior_index, outlier_index
+from audit.pairs import InStrip, OutsideBox, bbox, interior_index, outlier_index
 from audit.sq3b_run import EPS, inputs
 from mechanisms.dp import adatrace, adatrace_long, ldptrace, privtrace
 from mechanisms.dp.data import public_bounds_km, sample_dataset, sample_tdrive
@@ -41,7 +43,8 @@ ARMS = {"highn": {"mechs": ("LDPTrace", "AdaTrace"), "borders": ("released",), "
         "dpbox": {"mechs": ("AdaTrace", "PrivTrace"), "borders": ("dpbox",), "n": 1000},
         "dpbox2": {"mechs": ("AdaTrace", "PrivTrace"), "borders": ("dpbox",), "n": 1000, "rank": RANK},
         "attacks": {"mechs": ("AdaTrace",), "borders": ("released",), "n": 1000, "attacks": True},
-        "attackspub": {"mechs": ("AdaTrace",), "borders": ("public",), "n": 1000, "attacks": True}}
+        "attackspub": {"mechs": ("AdaTrace",), "borders": ("public",), "n": 1000, "attacks": True},
+        "strippub": {"mechs": ("LDPTrace", "AdaTrace"), "borders": ("public",), "n": 1000, "score": "strip"}}
 N_THRESHOLD = 1000
 
 
@@ -55,6 +58,13 @@ def dataset(arm: str):
         return sample_tdrive(ARMS[arm]["taxis"], seed=3)
     D = sample_dataset(20, seed=3)
     return sample_dataset(20, seed=11, exclude={t.person for t in D}) if arm == "rep" else D
+
+
+def score_of(arm: str, neg, pos):
+    """The registered score of an arm: outside bbox(D_0), or (strippub) inside the strip bbox(D_1) minus bbox(D_0)."""
+    if ARMS[arm].get("score") == "strip":
+        return InStrip(bbox(neg), bbox(pos))
+    return OutsideBox(bbox(neg))
 
 
 def rank_of(arm: str, n_out: int) -> float:
@@ -101,7 +111,7 @@ def main(argv=None) -> int:
               "units": len({t.person for t in D}), "points": int(sum(len(t.xy) for t in D)),
               "outlier": {"index": i_out, "points": len(D[i_out].xy),
                           "bbox_area_after_removal": area(bbox(pairs[("central", "N2")][0])) / area(bbox(D))},
-              "ceiling": ceiling(n), "ceiling_bonferroni": ceiling(n, lvl)}
+              "ceiling": ceiling(n), "ceiling_bonferroni": ceiling(n, lvl), "score": ARMS[a.arm].get("score", "outside")}
     if a.arm.startswith("dpbox"):
         design["rank"] = rank_of(a.arm, len(D))
         design["share_of_points_clipped"] = {str(e): clipped_share(D, e, design["rank"]) for e in EPS["AdaTrace"]}
@@ -122,7 +132,7 @@ def main(argv=None) -> int:
             continue
         neg, pos = pairs[("ldp" if name == "LDPTrace" else "central", "N2")]
         seed, t0 = zlib.crc32(f"C|{a.arm}|{sid}".encode()), time.time()
-        r = audit(mechanism(name, border, len(D), rank_of(a.arm, len(D)), ARMS[a.arm].get("attacks", False)), OutsideBox(bbox(neg)), neg, pos, eps, a.n_threshold, n, seed=seed,
+        r = audit(mechanism(name, border, len(D), rank_of(a.arm, len(D)), ARMS[a.arm].get("attacks", False)), score_of(a.arm, neg, pos), neg, pos, eps, a.n_threshold, n, seed=seed,
                   n_jobs=a.jobs, return_scores=True)
         b = r.bound
         bb = eps_lower_bound(b["fp"], b["n_neg"], b["fn"], b["n_pos"], lvl)["eps_lb"]

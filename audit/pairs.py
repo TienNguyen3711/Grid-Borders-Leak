@@ -256,3 +256,23 @@ class OutsideBox:
         P = np.vstack(pts)
         x0, y0, x1, y1 = self.box
         return float(((P[:, 0] < x0) | (P[:, 0] > x1) | (P[:, 1] < y0) | (P[:, 1] > y1)).mean())
+
+
+class InStrip:
+    """Picklable score (PLAN.md 4f): share of output points inside `outer` (closed) and strictly outside `inner`,
+    i.e. in the strip between bbox(D_0) and bbox(D_1) that only the outlier trip covers (0 for an empty output)."""
+
+    def __init__(self, inner, outer):
+        self.inner = tuple(float(v) for v in inner)
+        self.outer = tuple(float(v) for v in outer)
+
+    def __call__(self, output) -> float:
+        pts = [np.asarray(t, dtype=float).reshape(-1, 2) for t in output if len(t)]
+        if not pts:
+            return 0.0
+        P = np.vstack(pts)
+        x0, y0, x1, y1 = self.inner
+        X0, Y0, X1, Y1 = self.outer
+        out_inner = (P[:, 0] < x0) | (P[:, 0] > x1) | (P[:, 1] < y0) | (P[:, 1] > y1)
+        in_outer = (P[:, 0] >= X0) & (P[:, 0] <= X1) & (P[:, 1] >= Y0) & (P[:, 1] <= Y1)
+        return float((out_inner & in_outer).mean())
