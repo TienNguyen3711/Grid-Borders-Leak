@@ -335,5 +335,29 @@ class TinyModel(unittest.TestCase):
         self.assertTrue(any(p.grad.abs().sum() > 0 for p in params))
 
 
+class StripArm(unittest.TestCase):
+    """PLAN.md section 4f: score = share of points in the strip between bbox(D_0) and bbox(D_1), public border."""
+
+    def test_settings_and_score(self):
+        from audit.pairs import InStrip, OutsideBox
+        from audit.sq3c_run import ARMS, score_of, settings
+        self.assertEqual(settings("strippub"), [("LDPTrace", "public", e) for e in (0.5, 1.0, 1.5)]
+                         + [("AdaTrace", "public", e) for e in (0.5, 1.0, 2.0)])
+        self.assertNotIn("attacks", ARMS["strippub"])
+        neg = [SimpleNamespace(xy=np.array([[0.0, 0.0], [1.0, 1.0]]))]
+        pos = neg + [SimpleNamespace(xy=np.array([[3.0, 0.5]]))]
+        self.assertIsInstance(score_of("strippub", neg, pos), InStrip)
+        self.assertIsInstance(score_of("attackspub", neg, pos), OutsideBox)
+
+    def test_in_strip(self):
+        from audit.pairs import InStrip
+        s = InStrip((0, 0, 1, 1), (0, 0, 3, 1))
+        out = [np.array([[0.5, 0.5], [2.0, 0.5], [3.0, 1.0], [4.0, 0.5]])]  # inside, strip, strip edge, beyond outer
+        self.assertAlmostEqual(s(out), 0.5)
+        self.assertEqual(s([]), 0.0)
+        self.assertEqual(s([np.zeros((0, 2))]), 0.0)
+        self.assertEqual(s([np.array([[1.0, 1.0]])]), 0.0)  # on the inner border: not strictly outside
+
+
 if __name__ == "__main__":
     unittest.main()
